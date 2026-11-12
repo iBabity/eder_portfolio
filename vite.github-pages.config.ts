@@ -8,7 +8,7 @@ const projectRoot = path.dirname(fileURLToPath(import.meta.url));
 
 export default defineConfig({
   root: path.join(projectRoot, "github-pages"),
-  base: "/Eder-Cipriano-Portfolio/",
+  base: "/eder_portfolio/",
   publicDir: path.join(projectRoot, "public"),
   plugins: [react()],
   css: {
