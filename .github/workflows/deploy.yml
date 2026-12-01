@@ -1,0 +1,66 @@
+name: Publicar no GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    # Toda segunda-feira às 9h (horário de Brasília) para atualizar as datas dos projetos.
+    - cron: "0 12 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+  issues: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Buscar repositórios públicos
+        run: node scripts/sync-github-repos.mjs --report repos-report.md
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - run: pnpm test
+      - run: pnpm run build:pages
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist/github-pages
+      - name: Avisar sobre repositórios fora do portfólio
+        if: github.event_name != 'push'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          title="Repositórios novos para avaliar no portfólio"
+          number=$(gh issue list --state open --search "\"$title\" in:title" --json number --jq '.[0].number')
+          if [ -s repos-report.md ]; then
+            if [ -n "$number" ]; then
+              gh issue edit "$number" --body-file repos-report.md
+            else
+              gh issue create --title "$title" --body-file repos-report.md
+            fi
+          elif [ -n "$number" ]; then
+            gh issue close "$number" --comment "Todos os repositórios públicos já estão no portfólio ou na lista de ignorados."
+          fi
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

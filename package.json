@@ -10,9 +10,11 @@
     "dev": "vinext dev",
     "build": "vinext build",
     "start": "vinext start",
-    "test": "npm run build && node --test tests/rendered-html.test.mjs",
+    "test": "node --test tests/*.test.mjs",
     "lint": "eslint . --ignore-pattern dist --ignore-pattern .next",
-    "db:generate": "drizzle-kit generate"
+    "db:generate": "drizzle-kit generate",
+    "build:pages": "vite build --config vite.github-pages.config.ts",
+    "sync:repos": "node scripts/sync-github-repos.mjs"
   },
   "dependencies": {
     "drizzle-orm": "0.45.2",
