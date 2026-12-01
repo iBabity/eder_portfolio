@@ -1,3 +1,25 @@
+# Portfólio de Eder Cipriano Neto
+
+Publicado em https://ibabity.github.io/eder_portfolio/
+
+## Como atualizar
+
+- **Projetos e experiência:** edite `app/content.ts`. Cada projeto tem os textos em português e inglês lado a lado; a ordem da lista é a ordem no site.
+- **Imagens:** coloque em `public/projects/` (de preferência `.webp`, até ~1200px de largura) e aponte no campo `image` do projeto.
+- **Publicação:** é automática. Cada push na `main` gera o site e publica no GitHub Pages; não é preciso commitar o build.
+- **Checagem semanal:** toda segunda às 9h o site é republicado com as datas de atualização dos repositórios, e uma issue lista repositórios públicos que ainda não estão no portfólio. Para nunca sugerir um repositório, adicione o nome em `ignoredRepos` em `app/content.ts`.
+
+## Comandos
+
+```bash
+pnpm install
+pnpm run build:pages   # gera o site em dist/github-pages
+pnpm test              # confere textos PT/EN, imagens e metatags
+pnpm run sync:repos    # atualiza app/github-repos.json localmente
+```
+
+---
+
 # vinext-starter
 
 A clean full-stack starter running on

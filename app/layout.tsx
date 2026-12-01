@@ -17,14 +17,14 @@ export async function generateMetadata(): Promise<Metadata> {
   const requestHeaders = await headers();
   const host = requestHeaders.get("host") ?? "localhost:3000";
   const protocol = requestHeaders.get("x-forwarded-proto") ?? (host.startsWith("localhost") ? "http" : "https");
-  const imageUrl = `${protocol}://${host}/og.png`;
+  const imageUrl = `${protocol}://${host}/og.jpg`;
   const title = "Eder Cipriano Neto — Sistemas & Portfólio";
   const description = "Portfólio de Eder Cipriano Neto, Analista de Sistemas com projetos em Flutter, Node.js e desenvolvimento web.";
   return {
     title,
     description,
     icons: { icon: "/favicon.svg", shortcut: "/favicon.svg" },
-    openGraph: { title, description, type: "website", images: [{ url: imageUrl, width: 1733, height: 908, alt: title }] },
+    openGraph: { title, description, type: "website", images: [{ url: imageUrl, width: 1200, height: 629, alt: title }] },
     twitter: { card: "summary_large_image", title, description, images: [imageUrl] },
   };
 }
